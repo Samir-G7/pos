@@ -1,0 +1,36 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dark and Light Theme</title>
+<link rel="stylesheet" href="{% static 'products/css/base.css' %}">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>Theme Switcher</h1>
+
+        <p>Switch between dark mode and light mode.</p>
+
+        <button onclick="toggleTheme()" id="themeButton">
+            🌙 Dark Mode
+        </button>
+
+        <div class="card">
+            <h2>Welcome!</h2>
+            <p>
+                This is a sample website.
+                Its colors change automatically
+                when you switch themes.
+            </p>
+            <button>Explore More</button>
+        </div>
+
+    </div>
+<script src="{% static 'products/js/base.js' %}"></script>
+</body>
+</html>

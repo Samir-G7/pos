@@ -1,0 +1,55 @@
+        /* Light Theme */
+        :root {
+            --bg-color: #ffffff;
+            --text-color: #222222;
+            --card-color: #f1f1f1;
+            --button-color: #2563eb;
+        }
+
+        /* Dark Theme */
+        [data-theme="dark"] {
+            --bg-color: #171717;
+            --text-color: #ffffff;
+            --card-color: #292929;
+            --button-color: #6366f1;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 30px;
+            font-family: Arial, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            transition: 0.3s;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: 50px auto;
+            text-align: center;
+        }
+
+        .card {
+            background-color: var(--card-color);
+            padding: 30px;
+            border-radius: 12px;
+            margin-top: 25px;
+        }
+
+        button {
+            background-color: var(--button-color);
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        button:hover {
+            opacity: 0.85;
+        }
