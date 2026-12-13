@@ -2,35 +2,34 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dark and Light Theme</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Dashboard</title>
+<meta name="claude:search" content="A dashboard page with a dark sidebar navigation (Log in, Analytics, Users, Settings), a welcome header, and a working light and dark mode toggle button.">
 <link rel="stylesheet" href="{% static 'products/css/base.css' %}">
 </head>
-
 <body>
+<aside class="sidebar">
+  <h2>Dashboard</h2>
+  <nav>
+    <ul>
+      <li><button class="nav-item active">Log in</button></li>
+      <li><button class="nav-item">Analytics</button></li>
+      <li><button class="nav-item">Users</button></li>
+      <li><button class="nav-item">Settings</button></li>
+    </ul>
+  </nav>
+</aside>
 
-    <div class="container">
+<div class="main">
+  <header class="topbar">
+    <div class="welcome">Welcome User</div>
+    <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">Dark Mode</button>
+  </header>
+</div>
+{%block content%}
 
-        <h1>Theme Switcher</h1>
-
-        <p>Switch between dark mode and light mode.</p>
-
-        <button onclick="toggleTheme()" id="themeButton">
-            🌙 Dark Mode
-        </button>
-
-        <div class="card">
-            <h2>Welcome!</h2>
-            <p>
-                This is a sample website.
-                Its colors change automatically
-                when you switch themes.
-            </p>
-            <button>Explore More</button>
-        </div>
-
-    </div>
+{% endblock %}
 <script src="{% static 'products/js/base.js' %}"></script>
 </body>
 </html>

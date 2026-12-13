@@ -1,45 +1,26 @@
- // Get saved theme or use light mode
-        let currentTheme = localStorage.getItem("theme") || "light";
+  const root = document.documentElement;
+  const toggle = document.getElementById('themeToggle');
+  const title = document.getElementById('viewTitle');
 
-        // Apply saved theme
-        document.documentElement.setAttribute(
-            "data-theme",
-            currentTheme
-        );
+  function applyTheme(theme) {
+    if (theme === 'dark') {
+      root.setAttribute('data-theme', 'dark');
+      toggle.textContent = 'Light Mode';
+    } else {
+      root.removeAttribute('data-theme');
+      toggle.textContent = 'Dark Mode';
+    }
+  }
 
-        // Update button text
-        updateButton();
+  toggle.addEventListener('click', () => {
+    const isDark = root.getAttribute('data-theme') === 'dark';
+    applyTheme(isDark ? 'light' : 'dark');
+  });
 
-        function toggleTheme() {
-
-            if (currentTheme === "light") {
-                currentTheme = "dark";
-            } 
-            else {
-                currentTheme = "light";
-            }
-
-            // Apply selected theme
-            document.documentElement.setAttribute(
-                "data-theme",
-                currentTheme
-            );
-
-            // Remember user's preference
-            localStorage.setItem("theme", currentTheme);
-
-            // Update button
-            updateButton();
-        }
-
-        function updateButton() {
-
-            const button = document.getElementById("themeButton");
-
-            if (currentTheme === "dark") {
-                button.textContent = "☀️ Light Mode";
-            } 
-            else {
-                button.textContent = "🌙 Dark Mode";
-            }
-        }
+  document.querySelectorAll('.nav-item').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.nav-item').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      title.textContent = btn.dataset.view + ' Content';
+    });
+  });

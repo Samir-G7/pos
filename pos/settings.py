@@ -89,6 +89,7 @@ AUTH_PASSWORD_VALIDATORS = [
 ]
 
 
+ASGI_APPLICATION = 'pos.asgi.application'
 # Internationalization
 # https://docs.djangoproject.com/en/6.1/topics/i18n/
 
